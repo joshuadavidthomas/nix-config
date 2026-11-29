@@ -31,7 +31,8 @@ case $kind in
     sha512=$(sed -n 's/^sha512: //p' "$tmp/manifest.yml")
     [ -n "$path" ] && [ -n "$sha512" ]
     curl -fsSL "${feed%/*}/$(printf '%s' "$path" | sed 's/ /%20/g')" -o "$tmp/app.zip"
-    [ "$(openssl dgst -sha512 -binary "$tmp/app.zip" | base64)" = "$sha512" ]
+    # GNU base64 wraps at 76 columns, splitting the 88-char SHA-512 digest across two lines
+    [ "$(openssl dgst -sha512 -binary "$tmp/app.zip" | openssl base64 -A)" = "$sha512" ]
     /usr/bin/ditto -x -k "$tmp/app.zip" "$tmp/expanded"
     source="$tmp/expanded/$app"
     ;;
