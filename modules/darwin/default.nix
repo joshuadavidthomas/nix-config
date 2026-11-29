@@ -20,6 +20,7 @@ let
     "discord"
     "ghostty"
     "godot"
+    "grok-bot"
     "helium-browser" # updates itself
     "karabiner-elements"
     "linear"
