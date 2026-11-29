@@ -19,6 +19,7 @@ let
     "claude"
     "discord"
     "ghostty"
+    "godot"
     "helium-browser" # updates itself
     "karabiner-elements"
     "linear"
