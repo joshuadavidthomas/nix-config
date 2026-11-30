@@ -11,6 +11,10 @@
     display = "never";
   };
 
+  # Keep the remote Dock on the left edge so it doesn't clash with a local MacBook's bottom Dock
+  # when viewing the Mac mini in voxl.
+  system.defaults.dock.orientation = "left";
+
   # micro-hunter's Reddit proxy and the Cloudflare Tunnel that the Worker reaches it through.
   # Boot services that run as vars.user, so a restart brings them back without a login. node
   # comes from Nix; cloudflared from Homebrew (brews below), so it stays current. The script and

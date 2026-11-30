@@ -42,10 +42,12 @@ https://macmini.tail014d2.ts.net:6901
 - **Microphone (`blackhole-2ch`):** installed as a Homebrew cask in `hosts/mac-mini/voxl.nix`.
   voxl automatically picks BlackHole 2ch as its microphone sink; pick **BlackHole 2ch** as the
   input device in macOS apps that should hear your remote browser mic.
-- **Headless power (`hosts/mac-mini/default.nix`):** `power.sleep.display = "never"` and
-  `power.sleep.computer = "never"` keep the display awake so ScreenCaptureKit never drops.
-  FileVault stays Off and automatic login stays set to `josh` so a reboot brings the GUI
-  session, `voxl-display`, Tailscale, and `voxl` back up with no keyboard or monitor.
+- **Headless power & Dock (`hosts/mac-mini/default.nix`):** `power.sleep.display = "never"` and
+  `power.sleep.computer = "never"` keep the display awake so ScreenCaptureKit never drops, and
+  `system.defaults.dock.orientation = "left"` keeps the remote Dock off the bottom edge so it
+  does not clash with a local MacBook's auto-hidden Dock. FileVault stays Off and automatic
+  login stays set to `josh` so a reboot brings the GUI session, `voxl-display`, Tailscale, and
+  `voxl` back up with no keyboard or monitor.
 
 ## First-time setup
 
