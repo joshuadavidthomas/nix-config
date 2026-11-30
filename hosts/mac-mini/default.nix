@@ -1,5 +1,16 @@
-# The Mac mini: micro-hunter's services. Its account is in mac.json.
+# The Mac mini: micro-hunter's services and headless voxl streaming. Its account is in mac.json.
 { config, pkgs, vars, ... }: {
+  imports = [ ./voxl.nix ];
+
+  # Headless operation (dummy 4K HDMI plug): keep both the machine and the virtual display awake
+  # so ScreenCaptureKit stays attached. `power.restartAfterPowerFailure` is omitted because
+  # `systemsetup -getRestartPowerFailure` reports unsupported on Apple Silicon (pmset autorestart
+  # is already 1).
+  power.sleep = {
+    computer = "never";
+    display = "never";
+  };
+
   # micro-hunter's Reddit proxy and the Cloudflare Tunnel that the Worker reaches it through.
   # Boot services that run as vars.user, so a restart brings them back without a login. node
   # comes from Nix; cloudflared from Homebrew (brews below), so it stays current. The script and

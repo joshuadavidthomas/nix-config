@@ -66,7 +66,7 @@
       # `nix build .#<name>` and `nix flake check` build the packages from ./pkgs on their own
       packages = nixpkgs.lib.genAttrs [ "aarch64-darwin" "x86_64-linux" ] (system: {
         inherit (import nixpkgs { inherit system; config.allowUnfree = true; overlays = [ self.overlays.default ]; })
-          allo atuin lisette llm;
+          allo atuin lisette llm voxl;
       });
       checks = nixpkgs.lib.genAttrs [ "aarch64-darwin" "x86_64-linux" ] (system:
         let pkgs = nixpkgs.legacyPackages.${system}; in

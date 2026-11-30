@@ -49,6 +49,7 @@ in
     topgrade
     usage
     uv
+    voxl
     wakatime-cli
     xcodegen
     yazi

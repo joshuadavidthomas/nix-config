@@ -5,4 +5,5 @@ inputs: final: prev: {
   atuin = final.callPackage ./atuin.nix { };
   lisette = final.callPackage ./lisette.nix { };
   llm = final.callPackage ./llm { inherit inputs; };
+  voxl = final.callPackage ./voxl.nix { };
 }

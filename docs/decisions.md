@@ -119,6 +119,24 @@ The owner made these decisions. Each one has its reason. Progress on them is in 
   Reason: the Mac mini has no Touch ID, and passwordless sudo would let any agent on the Mac be
   root. A sudo rule for `rebuild` alone does not help: an agent that applies the
   configuration can put root access in it.
+- **The Mac mini runs headless with voxl over Tailscale Serve, FileVault off, and auto-login
+  on.** `pkgs/voxl.nix` builds voxl from source against its patched `x264`, and
+  `hosts/mac-mini/voxl.nix` pairs it with a Nix-built `CGVirtualDisplay` LaunchAgent
+  (`hosts/mac-mini/voxl-display.m`) exposing 60 Hz HiDPI modes across 16:10, MacBook Pro, 16:9,
+  and split-screen aspect ratios. `voxl` is wrapped in `/Applications/Voxl.app` and runs
+  directly as a nix-darwin user LaunchAgent with `--enable-basic-auth=false`,
+  `--enable-resize=true`, `--capture-scale=2`, `--max-capture-pixels=11000000`,
+  `--encoder-threads=4`, and `--microphone-enabled=true` (via `blackhole-2ch`), exposed on
+  Tailscale Serve HTTPS port 6901 with display and computer sleep disabled
+  ([voxl on the Mac mini](voxl.md)).
+  Reason: FileVault disables auto-login and blocks headless boots at the pre-boot unlock prompt
+  before Tailscale or voxl can start. Hardware HDMI dummy plugs expose fixed 16:9 EDID modes
+  (and no 60 Hz 16:10 HiDPI ladder), so a `CGVirtualDisplay` lets `--enable-resize=true` match
+  any browser window cleanly at 60 Hz Retina without letterboxing or a separate GUI app.
+  Tailscale Serve gives WebCodecs the HTTPS it requires and gates access to the tailnet without
+  a second password. Copying the binary into a stable `.app` only when its Nix store path
+  changes keeps macOS Screen Recording and Accessibility grants intact across unrelated
+  rebuilds.
 - **The lab boxes are general servers.** They run Nix builds, GitHub runners, remote agents in
   their own worktrees, VMs and self-hosted services. They are not minimal servers.
 - **Later, microvms can take agent and development work off the lab boxes.** Then a lab box can

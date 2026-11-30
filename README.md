@@ -45,6 +45,7 @@ Docs:
 - [Set up a lab box](docs/new-lab-box.md)
 - [Set up the Steam Deck](docs/new-deck.md)
 - [Sunshine on the Deck](docs/sunshine.md)
+- [voxl on the Mac mini](docs/voxl.md)
 - [yonder on the lab boxes](docs/yonder.md)
 - [Rex on the lab boxes](docs/rex.md)
 - [Make a change](docs/changes.md)
@@ -67,7 +68,8 @@ the user. So every machine has the same shells, tools, languages and coding agen
 Deck is not one of these: it runs Valve's SteamOS, so `homeConfigurations.deck` applies the
 same `home/` to its `deck` user as a standalone home-manager (`lib/mkhome.nix`,
 [Set up the Steam Deck](docs/new-deck.md)). `hosts/<name>/` adds what only that machine or
-machine can have, such as the Mac mini's micro-hunter services and external NVMe `OLLAMA_MODELS`
+machine can have, such as the Mac mini's micro-hunter services, headless [voxl](docs/voxl.md)
+remote desktop (with display sleep disabled and `blackhole-2ch`), and external NVMe `OLLAMA_MODELS`
 path, WSL interop, or the Deck's
 `steamos-etc` services and declarative Steam web-app shortcuts. The Macs share
 `modules/darwin`, which has the Mac apps from Homebrew, Mole's `mo` CLI, the Hex app, and weekly
