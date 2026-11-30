@@ -67,10 +67,12 @@ the user. So every machine has the same shells, tools, languages and coding agen
 Deck is not one of these: it runs Valve's SteamOS, so `homeConfigurations.deck` applies the
 same `home/` to its `deck` user as a standalone home-manager (`lib/mkhome.nix`,
 [Set up the Steam Deck](docs/new-deck.md)). `hosts/<name>/` adds what only that machine or
-machine can have, such as the Mac mini's micro-hunter services, WSL interop, or the Deck's
+machine can have, such as the Mac mini's micro-hunter services and external NVMe `OLLAMA_MODELS`
+path, WSL interop, or the Deck's
 `steamos-etc` services and declarative Steam web-app shortcuts. The Macs share
-`modules/darwin`, which has the Mac apps from Homebrew, Mole's `mo` CLI and the Hex app
-included. A Mac's `mac.json` has its account name, which can be other than `josh`, and the
+`modules/darwin`, which has the Mac apps from Homebrew, Mole's `mo` CLI, the Hex app, and weekly
+Nix garbage collection (`launchd.daemons.nix-gc` plus `min-free`/`max-free` in
+`/etc/nix/nix.custom.conf`). A Mac's `mac.json` has its account name, which can be other than `josh`, and the
 apps that were on it before Homebrew, which Homebrew leaves alone there.
 The lab boxes share `modules/nixos/server.nix`, which also sets up their monitoring:
 the exporters, and Vector, which reads them and tailscaled's metrics ([Homelab monitoring](docs/research/homelab-monitoring.md)). They send to

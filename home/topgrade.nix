@@ -14,6 +14,11 @@
         "system"
       ];
     };
-    settings.commands.Amp = "amp update"; # topgrade has no built-in step for it
+    settings.commands = {
+      Amp = "amp update"; # topgrade has no built-in step for it
+    } // lib.optionalAttrs pkgs.stdenv.isDarwin {
+      "Homebrew cleanup" = "brew cleanup --prune=all -s";
+      "Nix garbage collection" = "sudo -H /nix/var/nix/profiles/default/bin/nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 && /nix/var/nix/profiles/default/bin/nix-store --gc";
+    };
   };
 }

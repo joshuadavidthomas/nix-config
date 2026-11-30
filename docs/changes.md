@@ -146,7 +146,9 @@ Do this about once a week, in this order:
 
 Nix pins the tools in the configuration. topgrade updates what Nix does not pin: Homebrew
 and its apps, the npm tools (cf and others), `uv tool` installs, the coding agents, Neovim
-plugins, rustup toolchains, and Determinate Nix on the Mac. `home/topgrade.nix` configures it.
+plugins, rustup toolchains, and Determinate Nix on the Mac. On Macs it also prunes Homebrew's
+download cache (`brew cleanup --prune=all -s`) and trims Nix generations past the latest 5.
+`home/topgrade.nix` configures it.
 
 Apply first, so that topgrade updates what the new configuration installs.
 
@@ -241,7 +243,11 @@ If a lab box does not start, select an older generation in its boot menu.
 sudo nix-collect-garbage --delete-older-than 30d
 ```
 
-Lab boxes do this every day.
+Lab boxes do this every day. Macs run a weekly `launchd` job (`org.nixos.nix-gc`, Sunday 03:30,
+logged to `/var/log/nix-gc.log`) that keeps the latest 5 `system` generations and runs
+`nix-store --gc`, and also run the same cleanup during `topgrade`. Activation also ensures
+`min-free` (10 GiB) and `max-free` (20 GiB) are set in `/etc/nix/nix.custom.conf` so Nix
+auto-collects dead paths if a build runs low on space.
 
 ## If it stops
 

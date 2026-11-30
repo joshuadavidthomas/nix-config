@@ -30,4 +30,7 @@
   homebrew.brews = [
     "cloudflared" # the micro-hunter tunnel above; Cloudflare supports a release for about a year
   ];
+
+  # Keep local Ollama models on the external APFS NVMe dock instead of the 256 GB internal SSD.
+  home-manager.users.${vars.user}.home.sessionVariables.OLLAMA_MODELS = "/Volumes/Data/Models/ollama";
 }

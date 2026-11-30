@@ -127,6 +127,49 @@ in
     fi
   '';
 
+  # Determinate Nix owns /etc/nix/nix.conf and includes /etc/nix/nix.custom.conf. Ensure
+  # min-free/max-free are present there so Nix auto-collects dead paths if a build runs low
+  # on disk space, without overwriting anything the installer wrote.
+  system.activationScripts.postActivation.text = lib.mkAfter ''
+    nix_custom="/etc/nix/nix.custom.conf"
+    if [ -d /etc/nix ]; then
+      touch "$nix_custom"
+      if ! grep -q '^min-free[[:space:]]*=' "$nix_custom"; then
+        printf '\n# Auto-GC dead store paths during builds when free space drops below 10 GiB\nmin-free = 10737418240\n' >> "$nix_custom"
+      fi
+      if ! grep -q '^max-free[[:space:]]*=' "$nix_custom"; then
+        printf 'max-free = 21474836480\n' >> "$nix_custom"
+      fi
+    fi
+  '';
+
+  # Determinate Nix disables nix-darwin's nix.gc option (nix.enable = false), so prune old
+  # system generations weekly via launchd, keeping the latest 5 for rollback.
+  launchd.daemons.nix-gc = {
+    serviceConfig = {
+      ProgramArguments = [
+        "${pkgs.writeShellScript "nix-gc" ''
+          set -eu
+          /nix/var/nix/profiles/default/bin/nix-env \
+            --profile /nix/var/nix/profiles/system \
+            --delete-generations +5
+          /nix/var/nix/profiles/default/bin/nix-store --gc
+        ''}"
+      ];
+      StartCalendarInterval = [
+        {
+          Weekday = 0; # Sunday
+          Hour = 3;
+          Minute = 30;
+        }
+      ];
+      LowPriorityIO = true;
+      Nice = 10;
+      StandardOutPath = "/var/log/nix-gc.log";
+      StandardErrorPath = "/var/log/nix-gc.log";
+    };
+  };
+
   # macOS settings, from the Mac mini. The keyboard shortcuts are in home.nix.
   system.defaults = {
     dock.autohide = true;
