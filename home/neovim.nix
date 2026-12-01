@@ -3,7 +3,7 @@
 { lib, pkgs, ... }:
 let
   # cc for tree-sitter parsers; the Mac uses Xcode's
-  compilers = lib.optionals pkgs.stdenv.isLinux [ pkgs.gcc ];
+  compilers = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.gcc ];
 in
 {
   programs.neovim = {

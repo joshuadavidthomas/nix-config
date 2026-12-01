@@ -20,7 +20,7 @@ The Deck's other Flatpaks (the games and launchers) are a separate question, not
 
 One piece per layer, all of them things the repo already does elsewhere:
 
-- **The binary** comes from nixpkgs. The repo's locked `nixos-26.05` carries Sunshine
+- **The binary** comes from nixpkgs. The repo's locked `nixos-26.11` carries Sunshine
   2026.914.233613, ahead of the 2026.516 Flatpak now running. It goes through
   `home.packages` in `hosts/deck/default.nix`, so a SteamOS update preserves it exactly as it
   preserves the Nix store.

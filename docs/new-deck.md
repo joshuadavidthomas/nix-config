@@ -75,7 +75,7 @@ identity into it.
    with `nix run`, and give every conflicting file a backup with `-b backup`.
 
    ```sh
-   nix run github:nix-community/home-manager/release-26.05 -- switch \
+   nix run github:nix-community/home-manager/release-26.11 -- switch \
      --flake github:joshuadavidthomas/nix-config#deck -b backup
    ```
 

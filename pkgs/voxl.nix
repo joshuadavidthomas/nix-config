@@ -12,7 +12,7 @@
   libopus,
   libyuv,
   libpulseaudio,
-  xorg,
+  libxcb,
   esbuild,
 }:
 let
@@ -58,7 +58,7 @@ rustPlatform.buildRustPackage {
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       libyuv
       libpulseaudio
-      xorg.libxcb
+      libxcb
     ];
 
   meta = {

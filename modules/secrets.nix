@@ -7,7 +7,7 @@
 # hosts/ and modules/ add the secrets that only some machines need.
 { config, lib, pkgs, vars, ... }:
 let
-  inherit (pkgs.stdenv) isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
   home = config.users.users.${vars.user}.home;
 
   # A secret that only vars.user can read. On macOS, users can't enter opnix's own directory,
