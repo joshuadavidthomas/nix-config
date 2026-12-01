@@ -204,4 +204,11 @@ in
 
   xdg.configFile."opencode/plugins/atuin.ts".source = ./files/opencode-atuin.ts;
   home.file.".pi/agent/extensions/atuin.ts".source = ./files/pi-atuin.ts;
+
+  # Shared user-level instructions for coding agents.
+  home.file.".claude/CLAUDE.md".source = ./files/AGENTS.md;        # Claude Code (+ OpenCode fallback)
+  home.file.".codex/AGENTS.md".source = ./files/AGENTS.md;         # Codex
+  home.file.".gemini/config/AGENTS.md".source = ./files/AGENTS.md; # Antigravity
+  home.file.".pi/agent/AGENTS.md".source = ./files/AGENTS.md;      # Pi
+  xdg.configFile."AGENTS.md".source = ./files/AGENTS.md;           # Amp
 }
