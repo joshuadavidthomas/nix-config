@@ -15,6 +15,7 @@ let
     "abue-ammar/tinycast/tinycast"
     "alt-tab"
     "anomalyco/tap/hex" # its settings: modules/darwin/hex.nix
+    "blender"
     "chatgpt"
     "claude"
     "discord"
