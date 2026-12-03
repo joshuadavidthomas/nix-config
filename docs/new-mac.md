@@ -159,7 +159,7 @@ Every Mac gets `modules/darwin`: the tools, the apps, the secrets, `rebuild`, `x
 installs Xcode on the first bootstrap or `rebuild` if missing, while activation keeps
 `/Applications/Xcode.app` symlinked to the active bundle), weekly Nix garbage
 collection (`org.nixos.nix-gc`, keeping the latest 5 system generations), and `min-free`/`max-free`
-thresholds in `/etc/nix/nix.custom.conf`. The apps
+thresholds and the account as a trusted user in `/etc/nix/nix.custom.conf`. The apps
 include Mole's `mo` CLI for cleanup and disk analysis; preview cleanup with
 `mo clean --dry-run` before removing anything. On the Mac mini, `hosts/mac-mini/default.nix` also
 points `OLLAMA_MODELS` at `/Volumes/Data/Models/ollama` on the external NVMe dock.

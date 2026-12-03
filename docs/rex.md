@@ -142,7 +142,11 @@ uses it, and only the lab boxes use Rex. nixos-anywhere, `nix flake update` and
 
 Determinate Nix on the Mac reads only the netrc that `netrc-file` names, and it names its
 own. The one in `~/.config/nix/nix.conf` applies to you only, and has no FlakeHub login,
-which nothing here uses.
+which nothing here uses. The daemon takes a user-level `netrc-file` only from a trusted user,
+so activation adds `trusted-users = root <account>` to `/etc/nix/nix.custom.conf`
+(`modules/darwin/default.nix`); without it every command warns `ignoring the client-specified
+setting 'netrc-file'`. The Deck's way, `netrc-file` in `nix.custom.conf`, does not work on the
+Mac: Determinate's `/etc/nix/nix.conf` sets its own `netrc-file` after the include.
 
 ## Update Rex
 

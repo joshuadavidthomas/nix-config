@@ -171,11 +171,20 @@ in
 
   # Determinate Nix owns /etc/nix/nix.conf and includes /etc/nix/nix.custom.conf. Ensure
   # min-free/max-free are present there so Nix auto-collects dead paths if a build runs low
-  # on disk space, without overwriting anything the installer wrote.
+  # on disk space, without overwriting anything the installer wrote. Also make the account a
+  # trusted user, so the daemon accepts the user-level netrc-file for Rex's flake input
+  # (modules/darwin/rex.nix, docs/rex.md) instead of warning at every command. A system-level
+  # netrc-file would not do: Determinate's nix.conf sets its own after the include.
   system.activationScripts.postActivation.text = lib.mkAfter ''
     nix_custom="/etc/nix/nix.custom.conf"
     if [ -d /etc/nix ]; then
       touch "$nix_custom"
+      trusted='trusted-users = root ${vars.user}'
+      if ! grep -qxF "$trusted" "$nix_custom"; then
+        sed -i "" '/^trusted-users[[:space:]]*=/d' "$nix_custom"
+        printf '\n%s\n' "$trusted" >> "$nix_custom"
+        /bin/launchctl kickstart -k system/systems.determinate.nix-daemon || true
+      fi
       if ! grep -q '^min-free[[:space:]]*=' "$nix_custom"; then
         printf '\n# Auto-GC dead store paths during builds when free space drops below 10 GiB\nmin-free = 10737418240\n' >> "$nix_custom"
       fi

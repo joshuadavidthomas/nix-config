@@ -76,7 +76,7 @@ path, WSL interop, or the Deck's
 (installing Xcode on the first bootstrap or `rebuild` if missing and keeping
 `/Applications/Xcode.app` symlinked to the active bundle), and weekly
 Nix garbage collection (`launchd.daemons.nix-gc` plus `min-free`/`max-free` in
-`/etc/nix/nix.custom.conf`). A Mac's `mac.json` has its account name, which can be other than `josh`, and the
+`/etc/nix/nix.custom.conf`, which also makes the account a trusted user). A Mac's `mac.json` has its account name, which can be other than `josh`, and the
 apps that were on it before Homebrew, which Homebrew leaves alone there.
 The lab boxes share `modules/nixos/server.nix`, which also sets up their monitoring:
 the exporters, and Vector, which reads them and tailscaled's metrics ([Homelab monitoring](docs/research/homelab-monitoring.md)). They send to

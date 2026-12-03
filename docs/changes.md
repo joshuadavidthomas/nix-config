@@ -262,7 +262,8 @@ Lab boxes do this every day. Macs run a weekly `launchd` job (`org.nixos.nix-gc`
 logged to `/var/log/nix-gc.log`) that keeps the latest 5 `system` generations and runs
 `nix-store --gc`, and also run the same cleanup during `topgrade`. Activation also ensures
 `min-free` (10 GiB) and `max-free` (20 GiB) are set in `/etc/nix/nix.custom.conf` so Nix
-auto-collects dead paths if a build runs low on space.
+auto-collects dead paths if a build runs low on space. The same step makes the account a
+trusted user there, for Rex's netrc ([Rex](rex.md#the-package-login)).
 
 ## If it stops
 
