@@ -38,7 +38,7 @@
   "second_dictation_hotkey": null,
   "show_dock_icon": false,
   "transcription": {
-    "model": "parakeet_ultra",
+    "model": "parakeet_unified_en",
     "language": "en"
   },
   "transcription_device": "auto",
