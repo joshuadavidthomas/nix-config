@@ -35,8 +35,20 @@ in
     (pkgs.writeShellScriptBin "rebuild" ''
       # rebuild [ACTION [REF]]: ACTION is nixos-rebuild's (switch, boot, test...), REF a branch,
       # tag or commit of the repo on GitHub. --refresh: a branch moves, so don't use a cached copy.
-      exec sudo nixos-rebuild "''${1:-switch}" --refresh \
+      # nixos-rebuild runs in its own unit, `rebuild`, with its output in the journal, and this
+      # only follows it. A switch that restarts tailscaled or sshd drops the SSH session; if
+      # the switch wrote to that session, it died half-done. Read a dropped run's end with
+      # `journalctl -u rebuild`. One rebuild at a time: a second one fails, the unit exists.
+      sudo journalctl --follow --output=cat --lines=0 --unit=rebuild &
+      follow=$!
+      sudo systemd-run --unit=rebuild --collect --wait --quiet --service-type=exec \
+        --setenv=PATH=/run/wrappers/bin:/run/current-system/sw/bin \
+        /run/current-system/sw/bin/nixos-rebuild "''${1:-switch}" --refresh \
         --flake "github:joshuadavidthomas/nix-config?ref=''${2:-main}#${config.networking.hostName}"
+      status=$?
+      sleep 1 # the journal's last lines
+      sudo kill "$follow"
+      exit "$status"
     '')
   ];
 

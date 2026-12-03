@@ -56,6 +56,10 @@ file to git's index at its next command, such as `jj st`; with git, run `git add
 A lab box and the Deck build themselves from the repo on GitHub, not from your checkout, so
 only pushed commits reach them. Orbs connect as `orb`: `ssh orb@lab-2 rebuild`.
 
+On a lab box, `rebuild` runs `nixos-rebuild` in its own systemd unit, `rebuild`, and shows its
+output from the journal. A switch that restarts `tailscaled` or `sshd` can drop your SSH
+session; the switch keeps going. Read how it ended with `ssh lab-2 journalctl -u rebuild`.
+
 To try a change on a lab box before it is on `main`, push a branch and apply it with `test`:
 
 ```sh
@@ -259,6 +263,7 @@ auto-collects dead paths if a build runs low on space.
 | `HTTP error 404` for `github.com/joshuadavidthomas/yonder.dev/archive/…` | yonder is private, and Nix has no GitHub token. On the Mac, `rebuild` passes yours to `sudo`; a bare `sudo darwin-rebuild` does not. | Run `gh auth login`. Apply again with `rebuild`. |
 | `gh config set` fails on a read-only file | home-manager writes `~/.config/gh/config.yml` | Set it in `programs.gh.settings` in `home/git.nix` |
 | home-manager stops and names a `.bak` file | An old backup is in the way | Move the old `.bak` file. Apply again. |
+| `rebuild` on a lab box fails with `Unit rebuild.service was already loaded or has a fragment file` | Another `rebuild` is still running on that box | Wait for it: `ssh lab-2 journalctl -fu rebuild` |
 | `infinite recursion encountered` | A module reads `config` to decide what to define | Put the condition in `lib.mkIf` on the value, not around `imports` |
 
 ## Agent settings that stay writable
