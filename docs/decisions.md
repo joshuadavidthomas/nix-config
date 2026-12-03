@@ -171,6 +171,14 @@ The owner made these decisions. Each one has its reason. Progress on them is in 
   (the deck was already enrolled); a tag applied that way does not clear a key's expiry, so
   the expiry was switched off by hand in the same place
   ([Set up the Steam Deck](new-deck.md#on-the-tailnet)).
+- **Ports with one host on the Aruba S2500 (10.0.0.10) use portfast; ports to APs, switches
+  and the router do not.** The MSTP profile `edge-host` has `portfast` and no `bpduguard`, on
+  GE0/0/0 (Deck dock), 0/0/1 (MacBook), 0/0/12, 0/0/14 and 0/0/16 (lab-1, lab-2, lab-3). It
+  is switch configuration, not in this repo.
+  Reason: without portfast a port waits about 30 seconds before it forwards, so a booting lab
+  box fell back to a 169.254 address, started Tailscale without a network and took 3 minutes
+  to boot; with it, 35 seconds. No `bpduguard`, so a switch plugged into one of these ports
+  joins spanning tree instead of shutting the port.
 
 ## Monitoring
 

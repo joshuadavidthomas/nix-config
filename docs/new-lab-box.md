@@ -9,7 +9,18 @@ The examples use `lab-2`. For a new lab box, use the next free number.
 
 ## What you need
 
-- The lab box, connected to ethernet
+- The lab box, connected to ethernet. On the Aruba switch, give its port the MSTP profile
+  `edge-host` (portfast), so that it gets an address at boot without a 30-second wait
+  ([Network](decisions.md#network)):
+
+  ```text
+  configure terminal
+  interface gigabitethernet 0/0/<port>
+    mstp-profile "edge-host"
+  exit
+  exit
+  write memory
+  ```
 - For a new lab box: a USB stick with the NixOS minimal ISO
 - The Mac, with the configuration applied
 - The Tailscale OAuth client in 1Password. See [The Tailscale client](secrets.md#the-tailscale-client).
@@ -170,6 +181,7 @@ reads. If `rebuild` cannot fetch yonder or Rex, wait a minute for opnix and run 
 | nixos-anywhere asks for the `root@…` password again and again | The command has `PubkeyAuthentication=no` | Press Ctrl-C. Use `IdentityAgent=none`. The disk is not changed yet. |
 | nixos-anywhere waits for SSH after `kexec` and the lab box does not answer | The installer in memory did not get the network | Restart the lab box with its power button. The disk is not changed yet, so it starts the old system. Then install from a USB stick. |
 | The lab box does not answer after the install | The IP address changed | Find the MAC address on the router. On macOS, `arp -an` shows MAC addresses without leading zeros. |
+| Boot takes about 3 minutes, `tailscaled-autoconnect` failed, and dhcpcd's log shows `using IPv4LL address` | The switch port has no portfast, so DHCP waits about 30 seconds | Give the port the `edge-host` profile on the switch. `show mac-address-table \| include <mac>` finds the port. |
 | The lab box is not on the router | NixOS did not start | Look at the screen. The lab box can be in the BIOS boot menu or on the USB stick. |
 | `ssh lab-2` does not find the lab box | The lab box did not join Tailscale | Find the IP address on the router. Run `ssh -o IdentitiesOnly=yes -i ~/.ssh/lab.pub josh@<ip> journalctl -u opnix-secrets -u tailscaled-autoconnect`. |
 | `Token file /etc/opnix-token does not exist` in that log | The install did not get the token | Run `ssh -o IdentitiesOnly=yes -i ~/.ssh/lab.pub josh@<ip> 'sudo tee /etc/opnix-token >/dev/null && sudo systemctl restart opnix-secrets tailscaled-autoconnect' < /etc/opnix-token` |
