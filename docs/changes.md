@@ -154,6 +154,17 @@ plugins, rustup toolchains, and Determinate Nix on the Mac. On Macs it also prun
 download cache (`brew cleanup --prune=all -s`) and trims Nix generations past the latest 5.
 `home/topgrade.nix` configures it.
 
+Xcode is installed once via `xcodes` (during bootstrap or `rebuild` if missing) and upgraded
+explicitly rather than by `topgrade`:
+
+```sh
+xcodes install --latest --select --experimental-unxip --empty-trash
+rebuild
+```
+
+`rebuild` updates the `/Applications/Xcode.app` symlink to the newly selected Xcode, accepts the
+license and downloads the Metal Toolchain.
+
 Apply first, so that topgrade updates what the new configuration installs.
 
 ## Update inputs

@@ -262,6 +262,16 @@ Design: [Homelab monitoring](research/homelab-monitoring.md).
   Reason: Homebrew releases about twice a week. Pinned in the flake, it had to be bumped by hand.
 - **Tools that release faster than nixpkgs update themselves.** The coding agents and cf are
   installed with their own installers or npm, not packaged in Nix.
+- **Xcode is installed with `xcodes`, not the Mac App Store (`mas`).** `bootstrap.sh` and
+  `rebuild` run `xcodes install --latest` (with bundled `aria2`) as your user when no Xcode
+  bundle is in `/Applications` yet, and activation keeps `/Applications/Xcode.app` symlinked
+  to the active bundle, sets `xcode-select`, accepts the license and fetches the Metal
+  Toolchain. Later upgrades stay manual (`xcodes install --latest --select --experimental-unxip
+  --empty-trash`, then `rebuild`).
+  Reason: `mas` downloads are slow and fragile on Xcode's ~15 GB archive and would stall
+  routine `rebuild` or `topgrade` runs when Apple ships an update; `xcodes` downloads in
+  parallel from Apple Developer, supports multiple versions, and runs interactively as your
+  user for Apple ID + 2FA instead of inside root activation.
 - **A weekly GitHub Actions workflow opens a pull request that updates `flake.lock`.** It
   updates every input except `yonder`, which moves only to a release. Rex's package token is a
   secret of the `flake-update` environment, which only `main` can use. Merging the pull

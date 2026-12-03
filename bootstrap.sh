@@ -19,9 +19,10 @@
 #   8. Copy the opnix token from 1Password to /etc/opnix-token. If 1Password is not ready,
 #      say what to do in the app and wait for Enter.
 #   9. Wait for opnix to fetch the secrets (atuin, fonts, ...).
-#  10. Switch again, so that the steps that use the secrets (atuin's login) run.
-#  11. Log in to Tailscale, if the Mac is not logged in.
-#  12. Wait for you to turn on 1Password's SSH agent. If steps 5 or 6 changed hosts/<name>,
+#  10. Install Xcode with xcodes if no Xcode is in /Applications yet.
+#  11. Switch again, so that the steps that use the secrets (atuin's login) and Xcode run.
+#  12. Log in to Tailscale, if the Mac is not logged in.
+#  13. Wait for you to turn on 1Password's SSH agent. If steps 5 or 6 changed hosts/<name>,
 #      commit it (signed, as every commit is) and push.
 # pipefail: a pipe fails when any of its commands fails, not only its last one. macOS's
 # /bin/sh is bash, which has it, and this script runs only on macOS.
@@ -251,11 +252,27 @@ main() {
     done
   fi
 
-  # 10. Second switch, now that the secrets are there.
+  # 10. Xcode, installed once via xcodes (wraps aria2) when no Xcode bundle is in /Applications
+  # yet. Runs before the second switch so preActivation symlinks /Applications/Xcode.app, accepts
+  # the license and downloads the Metal Toolchain.
+  xcodes="/etc/profiles/per-user/$(id -un)/bin/xcodes"
+  has_xcode=
+  for app in /Applications/Xcode.app /Applications/Xcode-*.app; do
+    if [ -d "$app/Contents/Developer" ]; then
+      has_xcode=1
+      break
+    fi
+  done
+  if [ -z "$has_xcode" ] && [ -x "$xcodes" ]; then
+    say "Installing Xcode"
+    "$xcodes" install --latest --select --experimental-unxip --empty-trash </dev/tty
+  fi
+
+  # 11. Second switch, now that the secrets and Xcode are there.
   say "Switching again"
   sudo -H --preserve-env=NIX_CONFIG /run/current-system/sw/bin/darwin-rebuild switch --flake "$dir#$name" </dev/null
 
-  # 11. Tailscale, logged in as you (modules/darwin/tailscale.nix). macOS asks you to allow
+  # 12. Tailscale, logged in as you (modules/darwin/tailscale.nix). macOS asks you to allow
   # the app's network extension and VPN first, and the login is in the browser: `tailscale up`
   # prints the link and waits. Each switch after this keeps the settings.
   tailscale=/Applications/Tailscale.app/Contents/MacOS/Tailscale
@@ -270,7 +287,7 @@ main() {
     "$tailscale" up --hostname="${tailnetName:-$name}" --accept-routes --accept-dns
   fi
 
-  # 12. 1Password's SSH agent: SSH and commit signing use it. Then commit and push what steps 5
+  # 13. 1Password's SSH agent: SSH and commit signing use it. Then commit and push what steps 5
   # and 6 wrote. The commit is signed with the 1Password key (home/git.nix); the push goes over
   # HTTPS with gh's token.
   if ! SSH_AUTH_SOCK="$agent" ssh-add -l >/dev/null 2>&1; then

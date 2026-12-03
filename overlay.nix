@@ -52,6 +52,7 @@ in
     voxl
     wakatime-cli
     xcodegen
+    xcodes
     yazi
     zoxide
     ;

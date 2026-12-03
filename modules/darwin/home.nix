@@ -10,6 +10,7 @@
     # the fabric's coordinator from ~/.config/yonder/config (docs/yonder.md)
     pkgs.yonder
     pkgs.xcodegen # generates .xcodeproj files for iOS apps
+    pkgs.xcodes # installs and switches Xcode versions (wraps aria2)
     (pkgs.writeShellScriptBin "rebuild" ''
       if ! sudo test -s /etc/opnix-token; then
         if token=$(/usr/local/bin/op ${lib.escapeShellArgs vars.opnixTokenArgs}) && [ -n "$token" ]; then
@@ -17,6 +18,29 @@
           sudo launchctl kickstart -k system/org.nixos.opnix-secrets 2>/dev/null || true
         else
           echo "rebuild: couldn't read the opnix token from 1Password; secrets won't update" >&2
+        fi
+      fi
+      # Install Xcode once via xcodes when no Xcode bundle is in /Applications yet. Runs here as
+      # your user before sudo darwin-rebuild so xcodes can use your Keychain and TTY for Apple ID
+      # + 2FA. darwin-rebuild's preActivation then symlinks /Applications/Xcode.app, accepts the
+      # license and downloads the Metal Toolchain.
+      rollback=
+      for arg in "$@"; do
+        if [ "$arg" = "--rollback" ]; then rollback=1; break; fi
+      done
+      if [ -z "$rollback" ] && [ -t 0 ]; then
+        has_xcode=
+        for app in /Applications/Xcode.app /Applications/Xcode-*.app; do
+          if [ -d "$app/Contents/Developer" ]; then
+            has_xcode=1
+            break
+          fi
+        done
+        if [ -z "$has_xcode" ]; then
+          echo "rebuild: no Xcode in /Applications; installing the latest release with xcodes..." >&2
+          if ! ${lib.getExe' pkgs.xcodes "xcodes"} install --latest --select --experimental-unxip --empty-trash; then
+            echo "rebuild: xcodes failed to install Xcode; continuing without it" >&2
+          fi
         fi
       fi
       # sudo leaves out your Nix config and so gh's GitHub token (home/nix.nix); root needs

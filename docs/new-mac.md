@@ -8,7 +8,7 @@ the Mac to the repo and pushes the change.
 
 - A Mac with Apple Silicon
 - Your 1Password account
-- Your Apple Account. On a Mac that an employer set up, it is optional.
+- Your Apple Account (used by `xcodes` to install Xcode, and by iCloud if you want Apple Notes and Reminders)
 
 ## 1. Prepare macOS
 
@@ -70,20 +70,9 @@ Setup Assistant starts when you turn on the Mac.
        the password here: the next sync replaces it.
    - If the Mac has Touch ID and no fingerprint, select **Add Fingerprint**. 1Password uses
      Touch ID to approve the CLI and the SSH agent.
-4. Sign in with your Apple Account, if it is not signed in. The configuration does not need
-   it, so select one of these:
-   - App Store only: open the App Store, then select Store > Sign In. No iCloud data comes
-     to the Mac.
-   - iCloud: open System Settings and select **Sign in** at the top of the sidebar. `memo`
-     and `remindctl` then work with your Apple Notes and Reminders.
-
-   On a Mac that an employer manages, IT holds the FileVault recovery key and can erase the
-   Mac. Data that iCloud syncs to the Mac is on a computer that IT controls. IT can also
-   block iCloud with a profile. This command shows no lines when there is no such profile:
-
-   ```sh
-   sudo profiles show | grep -i -E 'icloud|allowCloud'
-   ```
+4. Sign in with your Apple Account, if it is not signed in. Sign in to iCloud in System
+   Settings if you want `memo` and `remindctl` to work with Apple Notes and Reminders;
+   otherwise signing in to the App Store only (or skipping iCloud) is fine.
 
 5. Make sure that FileVault is on, in System Settings > Privacy & Security > FileVault. On a
    Mac that an employer manages, it usually is.
@@ -123,28 +112,31 @@ adopt, update or remove them on this Mac.
    add yours.
 8. In 1Password, turn on Settings > Developer > Integrate with 1Password CLI.
 9. Press Enter in Terminal, then approve the prompt with Touch ID, or with your password on a
-   Mac without Touch ID. The bootstrap copies the opnix token from 1Password and switches
-   again. If 1Password still does not give the token, the bootstrap shows the error and
-   asks again.
-10. When the bootstrap shows `Logging in to Tailscale`, it opens Tailscale. Allow the system
+   Mac without Touch ID. The bootstrap copies the opnix token from 1Password. If 1Password
+   still does not give the token, the bootstrap shows the error and asks again.
+10. If no Xcode is in `/Applications` yet, the bootstrap runs `xcodes` to install the latest
+    release. Enter your Apple Account email, password and 2FA code when prompted. The second
+    switch then symlinks `/Applications/Xcode.app` to the active Xcode bundle, accepts the
+    license and downloads the Metal Toolchain.
+11. When the bootstrap shows `Logging in to Tailscale`, it opens Tailscale. Allow the system
     extension and the VPN configuration, in Tailscale and in System Settings if macOS asks.
     Press Enter, open the link that Tailscale shows, and log in. On a Mac that an employer
     manages, a profile can block the extension; then only IT can allow it.
-11. When the bootstrap asks, turn on Settings > Developer > Use the SSH agent in 1Password.
+12. When the bootstrap asks, turn on Settings > Developer > Use the SSH agent in 1Password.
     Then, if the bootstrap changed `hosts/<name>`, it commits and pushes the change.
-12. Open a new terminal. From now on, `rebuild` applies changes.
-13. Tinycast starts after the second switch. Command-Space opens it; the switch turns off
+13. Open a new terminal. From now on, `rebuild` applies changes.
+14. Tinycast starts after the second switch. Command-Space opens it; the switch turns off
     Spotlight's shortcut. The switch also installs Tinycast's extensions from the Raycast
     Store, with their preferences and the GitHub and Kagi tokens from 1Password. Complete its
     onboarding, and give it the access that it asks for. Sign in to Linear in Tinycast.
-14. Helium is the default browser: when macOS asks during the switch, keep Helium. Open
+15. Helium is the default browser: when macOS asks during the switch, keep Helium. Open
     Helium and complete its onboarding; choose Kagi as the search engine. The switch already
     installed its extensions and set its layout and theme. Helium asks once to enable
     each extension: enable them, and sign in to each.
-15. Hex, Thaw and Amp start after the switch, and at each login. Complete Hex's
+16. Hex, Thaw and Amp start after the switch, and at each login. Complete Hex's
     onboarding and give each app the access that it asks for. Then run `rebuild` again: it
     applies Hex's settings, which Hex creates at its first launch.
-16. Open Rex and complete its onboarding. The switch already installed Rex's agent skill.
+17. Open Rex and complete its onboarding. The switch already installed Rex's agent skill.
     Give Rex the access that it asks for.
 
 You can run the bootstrap again at any time, with the same name. Each step skips what is
@@ -163,7 +155,9 @@ Each Mac is a directory `hosts/<name>/`:
 - `default.nix`, if the Mac has one: what only that Mac has, such as micro-hunter's services
   on the Mac mini.
 
-Every Mac gets `modules/darwin`: the tools, the apps, the secrets, `rebuild`, weekly Nix garbage
+Every Mac gets `modules/darwin`: the tools, the apps, the secrets, `rebuild`, `xcodes` (which
+installs Xcode on the first bootstrap or `rebuild` if missing, while activation keeps
+`/Applications/Xcode.app` symlinked to the active bundle), weekly Nix garbage
 collection (`org.nixos.nix-gc`, keeping the latest 5 system generations), and `min-free`/`max-free`
 thresholds in `/etc/nix/nix.custom.conf`. The apps
 include Mole's `mo` CLI for cleanup and disk analysis; preview cleanup with

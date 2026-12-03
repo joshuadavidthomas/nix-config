@@ -72,7 +72,9 @@ machine can have, such as the Mac mini's micro-hunter services, headless [voxl](
 remote desktop (with display sleep disabled and `blackhole-2ch`), and external NVMe `OLLAMA_MODELS`
 path, WSL interop, or the Deck's
 `steamos-etc` services and declarative Steam web-app shortcuts. The Macs share
-`modules/darwin`, which has the Mac apps from Homebrew, Mole's `mo` CLI, the Hex app, and weekly
+`modules/darwin`, which has the Mac apps from Homebrew, Mole's `mo` CLI, the Hex app, `xcodes`
+(installing Xcode on the first bootstrap or `rebuild` if missing and keeping
+`/Applications/Xcode.app` symlinked to the active bundle), and weekly
 Nix garbage collection (`launchd.daemons.nix-gc` plus `min-free`/`max-free` in
 `/etc/nix/nix.custom.conf`). A Mac's `mac.json` has its account name, which can be other than `josh`, and the
 apps that were on it before Homebrew, which Homebrew leaves alone there.

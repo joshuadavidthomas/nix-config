@@ -113,18 +113,57 @@ in
     casks = lib.subtractLists preinstalled casks;
   };
 
-  # Xcode asks again after every major update, and Homebrew refuses to run until it's
-  # accepted. Runs before the Homebrew step.
+  # Keep /Applications/Xcode.app symlinked to the active xcodes-managed Xcode, select it if
+  # xcode-select still points at CommandLineTools, accept the license (Homebrew refuses to run
+  # until it's accepted), and fetch the Metal Toolchain. Runs before the Homebrew step.
   system.activationScripts.preActivation.text = ''
-    if [ -d /Applications/Xcode.app ] && ! /usr/bin/xcodebuild -license check >/dev/null 2>&1; then
-      echo "accepting the Xcode license..." >&2
-      /usr/bin/xcodebuild -license accept || echo "warning: could not accept the Xcode license" >&2
+    dev_dir=$(/usr/bin/xcode-select -p 2>/dev/null || true)
+    xcode_app=""
+    case "$dev_dir" in
+      *.app/Contents/Developer)
+        if [ -d "$dev_dir" ]; then
+          xcode_app=''${dev_dir%/Contents/Developer}
+        fi
+        ;;
+    esac
+    if [ -z "$xcode_app" ]; then
+      if [ -d /Applications/Xcode.app/Contents/Developer ]; then
+        xcode_app=/Applications/Xcode.app
+      else
+        for app in /Applications/Xcode-*.app; do
+          if [ -d "$app/Contents/Developer" ]; then
+            xcode_app=$app
+          fi
+        done
+      fi
     fi
-    # Xcode 26+ ships the Metal shader compiler as a separate download, which GPUI builds need.
-    # A new Xcode can need it again. It's about 850 MB, so only fetch it when it's missing.
-    if [ -d /Applications/Xcode.app ] && ! /usr/bin/xcodebuild -showComponent MetalToolchain 2>/dev/null | grep -q 'Status: installed'; then
-      echo "downloading the Xcode Metal Toolchain..." >&2
-      /usr/bin/xcodebuild -downloadComponent MetalToolchain || echo "warning: could not download the Metal Toolchain" >&2
+    if [ -n "$xcode_app" ]; then
+      # Keep /Applications/Xcode.app pointing at the active Xcode bundle for tools that hardcode
+      # it, without touching a real (non-symlink) App Store install.
+      if [ "$xcode_app" != "/Applications/Xcode.app" ] && { [ ! -e /Applications/Xcode.app ] || [ -L /Applications/Xcode.app ]; }; then
+        ln -sfn "$xcode_app" /Applications/Xcode.app
+      fi
+      # Switch off CommandLineTools if an Xcode bundle is present but not selected yet.
+      case "$dev_dir" in
+        *.app/Contents/Developer)
+          if [ ! -d "$dev_dir" ]; then
+            /usr/bin/xcode-select -s "$xcode_app/Contents/Developer" || echo "warning: could not select $xcode_app" >&2
+          fi
+          ;;
+        *)
+          /usr/bin/xcode-select -s "$xcode_app/Contents/Developer" || echo "warning: could not select $xcode_app" >&2
+          ;;
+      esac
+      if ! /usr/bin/xcodebuild -license check >/dev/null 2>&1; then
+        echo "accepting the Xcode license..." >&2
+        /usr/bin/xcodebuild -license accept || echo "warning: could not accept the Xcode license" >&2
+      fi
+      # Xcode 26+ ships the Metal shader compiler as a separate download, which GPUI builds need.
+      # A new Xcode can need it again. It's about 850 MB, so only fetch it when it's missing.
+      if ! /usr/bin/xcodebuild -showComponent MetalToolchain 2>/dev/null | grep -q 'Status: installed'; then
+        echo "downloading the Xcode Metal Toolchain..." >&2
+        /usr/bin/xcodebuild -downloadComponent MetalToolchain || echo "warning: could not download the Metal Toolchain" >&2
+      fi
     fi
   '';
 
