@@ -40,6 +40,7 @@ let
     "tailscale-app" # the standalone app; its own binary is the CLI (modules/darwin/tailscale.nix)
     "thaw" # the menu bar manager; its settings: modules/darwin/thaw.nix
     "wezterm"
+    "xtool-org/tap/xtool" # SwiftPM-driven iOS builds without the Xcode build system; needs Xcode for the SDK
     "zed"
   ];
 in
@@ -97,6 +98,7 @@ in
       "antoniorodr/memo"
       "getsentry/tools"
       "steipete/tap"
+      "xtool-org/tap"
       "yakitrak/yakitrak"
     ];
     # not in nixpkgs, or released too often to pin (like cf)
