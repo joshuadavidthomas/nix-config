@@ -17,7 +17,7 @@ in
     withPython3 = true;
     withRuby = false;
     sideloadInitLua = true; # never write ~/.config/nvim/init.lua
-    extraPackages = compilers;
+    extraPackages = [ pkgs.tree-sitter ] ++ compilers;
   };
 
   home.activation.nvimConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
