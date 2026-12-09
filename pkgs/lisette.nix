@@ -11,6 +11,10 @@ let
       target = "aarch64-apple-darwin";
       hash = "sha256-pX/ac7Woj16yh+ju2Hbe+ovGvVy7qnOCY1pLyMfFTzY=";
     };
+    aarch64-linux = {
+      target = "aarch64-unknown-linux-musl";
+      hash = "sha256-uMUI8Of6zCmUeB5/4CvOZ4pbDk4jK1wjN4ej2eg+A6c=";
+    };
     x86_64-linux = {
       target = "x86_64-unknown-linux-musl";
       hash = "sha256-z3UlB0hZft0TImBuARNZ3qYgle0/SR8f5QAEDDWL0gg=";

@@ -12,7 +12,7 @@ and a 1Password service account. The reasons are in [Decisions](decisions.md#sec
 | The token on a machine | `/etc/opnix-token` |
 | Secrets on a NixOS machine | `/var/lib/opnix/secrets/<name>` |
 | Secrets on a Mac | `~/Library/Application Support/opnix/<name>`. The MonoLisa fonts are in `~/Library/Fonts`. |
-| SSH keys and the git signing key of the Mac and WSL | 1Password. These machines use them through the 1Password SSH agent. |
+| SSH keys and the git signing key of the Mac, WSL and `dev-vm` | 1Password. These machines use them through the 1Password SSH agent. |
 | The git signing key of the lab boxes | 1Password, the item "Lab signing key" in `dotfiles` |
 | The Tailscale OAuth client of the lab boxes | 1Password, the item "Homelab Tailscale OAuth" in `dotfiles` |
 | The GitHub token of the lab boxes, to fetch yonder | 1Password, the field `password` of the item "Lab GitHub token" in `dotfiles`. Each box writes it into `/var/lib/nix-credentials/access-tokens.conf`, which `wheel` can read: `/etc/nix/nix.conf` includes it, and Nix ignores all of `nix.conf` for a user who cannot look inside `/var/lib/nix-credentials`. |
@@ -25,7 +25,8 @@ The service account can read `dotfiles` and nothing else. It cannot write.
 ## How the secrets get to a machine
 
 `modules/secrets.nix` declares the secrets that every machine gets. `modules/darwin/default.nix`
-adds the fonts, Rex's package login and the tokens of Tinycast's extensions. `modules/nixos/server.nix` adds the signing key, the Tailscale client, the GitHub token and Rex's token of the lab boxes.
+adds the fonts, Rex's package login and the tokens of Tinycast's extensions. `hosts/dev-vm/default.nix`
+adds the MonoLisa fonts, GitHub token and Rex's token for the local UTM VM. `modules/nixos/server.nix` adds the signing key, the Tailscale client, the GitHub token and Rex's token of the lab boxes.
 
 opnix runs as a system service: systemd on NixOS, launchd on a Mac. It fetches every secret
 when its list of secrets changes and when the machine starts. An apply does not wait for it,
@@ -45,6 +46,7 @@ item is set in `vars.opnixTokenArgs`.
 | Machine | When | How |
 | --- | --- | --- |
 | New lab box | The install | nixos-anywhere copies the Mac's `/etc/opnix-token`. See [Set up a lab box](new-lab-box.md#install). |
+| Local Linux VM (`dev-vm`) | The install, or `rebuild` | nixos-anywhere copies the Mac's `/etc/opnix-token`, or `rebuild` reads it via `op` once 1Password is unlocked ([Set up dev-vm](new-dev-vm.md)). |
 | Mac | `rebuild`, if the token is missing | `op` with the 1Password app. 1Password must be unlocked. |
 | WSL | `rebuild`, if the token is missing | `op.exe` with 1Password for Windows |
 | New Mac | The bootstrap | `op` with the 1Password app, after you sign in |

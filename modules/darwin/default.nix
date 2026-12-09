@@ -39,6 +39,7 @@ let
     "t3-code@nightly"
     "tailscale-app" # the standalone app; its own binary is the CLI (modules/darwin/tailscale.nix)
     "thaw" # the menu bar manager; its settings: modules/darwin/thaw.nix
+    "utm" # Apple Virtualization / QEMU VMs (hosts/dev-vm, docs/new-dev-vm.md)
     "wezterm"
     "xtool-org/tap/xtool" # SwiftPM-driven iOS builds without the Xcode build system; needs Xcode for the SDK
     "zed"

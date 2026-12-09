@@ -100,6 +100,8 @@
 
       nixosConfigurations = {
         work-wsl = mkSystem "work-wsl" { system = "x86_64-linux"; };
+        # local aarch64-linux Niri desktop VM for UTM (hosts/dev-vm, docs/new-dev-vm.md)
+        dev-vm = mkSystem "dev-vm" { system = "aarch64-linux"; };
       }
       # nixos-anywhere installs a lab box from here; afterwards each box rebuilds itself from
       # GitHub (`rebuild`, modules/nixos/server.nix)

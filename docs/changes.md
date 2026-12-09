@@ -27,6 +27,7 @@
 | A free font on the Macs, such as Allo. A licensed font, such as MonoLisa, is a secret | `fonts.packages` in `modules/darwin/default.nix` |
 | A macOS setting, or a key mapping | `system.defaults` or `system.keyboard` in `modules/darwin/default.nix` |
 | A work setting | `hosts/work-wsl/home.nix`. A system setting goes in `hosts/work-wsl/default.nix`. |
+| The local UTM Niri VM (`dev-vm`) | `hosts/dev-vm/default.nix`, `hosts/dev-vm/home.nix`, and `hosts/dev-vm/niri.kdl` |
 | A system setting on all NixOS machines | `modules/nixos/default.nix` |
 | A setting on all lab boxes | `modules/nixos/server.nix` |
 | A setting on one lab box | `hosts/lab-N/default.nix` |
@@ -49,6 +50,7 @@ file to git's index at its next command, such as `jj st`; with git, run `git add
    | --- | --- |
    | Mac | `rebuild` |
    | Work laptop (WSL) | `rebuild` |
+   | Local Linux VM (`dev-vm`) | `rebuild` |
    | One lab box | Push, then `ssh lab-2 rebuild`, from any machine on the tailnet |
    | All lab boxes | Push, then `for box in lab-1 lab-2 lab-3; do ssh $box rebuild; done` |
    | Steam Deck | Push, then `ssh -t deck bash -lc rebuild`, or `rebuild` on the Deck ([why the login shell](new-deck.md#apply)) |

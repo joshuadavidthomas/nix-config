@@ -15,6 +15,7 @@ up each machine by hand.
 | Package manager | [Nix](https://nixos.org), with flakes. Determinate Nix on the Mac. |
 | Mac | [nix-darwin](https://github.com/nix-darwin/nix-darwin), with Homebrew for Mac apps |
 | Work laptop | [NixOS-WSL](https://github.com/nix-community/NixOS-WSL) |
+| Local Linux VM | NixOS (`aarch64-linux`) in [UTM](https://mac.getutm.app/) with [Niri](https://github.com/YaLTeR/niri) |
 | Homelab | NixOS, installed with [nixos-anywhere](https://github.com/nix-community/nixos-anywhere) and updated by each box from GitHub, over SSH on Tailscale |
 | Steam Deck | [SteamOS](https://steamos.com) left as Valve ships it; the shared [home-manager](https://github.com/nix-community/home-manager) configuration applied as a standalone flake |
 | User settings | [home-manager](https://github.com/nix-community/home-manager), shared by all machines |
@@ -35,6 +36,7 @@ Then apply changes with:
 | --- | --- |
 | Mac | `rebuild` |
 | Work laptop | `rebuild` |
+| Local Linux VM (`dev-vm`) | `rebuild` |
 | Homelab | Push, then `ssh lab-1 rebuild`, from any machine on the tailnet |
 | Steam Deck | Push, then `ssh -t deck bash -lc rebuild` |
 
@@ -42,6 +44,7 @@ Docs:
 
 - [Set up a new Mac](docs/new-mac.md)
 - [Set up NixOS-WSL](docs/new-wsl.md)
+- [Set up dev-vm (UTM + Niri)](docs/new-dev-vm.md)
 - [Set up a lab box](docs/new-lab-box.md)
 - [Set up the Steam Deck](docs/new-deck.md)
 - [Sunshine on the Deck](docs/sunshine.md)
@@ -62,7 +65,7 @@ Research:
 ## How it works
 
 `flake.nix` has one configuration for each machine: one for each Mac in `hosts/` that has a
-`mac.json`, such as `mac-mini`, then `work-wsl`, and `lab-1`, `lab-2` and so on. `lib/mksystem.nix` builds each of them the same
+`mac.json`, such as `mac-mini`, then `work-wsl`, `dev-vm`, and `lab-1`, `lab-2` and so on. `lib/mksystem.nix` builds each of them the same
 way: the overlay, the base module for the OS in `modules/`, and home-manager with `home/` for
 the user. So every machine has the same shells, tools, languages and coding agents. The Steam
 Deck is not one of these: it runs Valve's SteamOS, so `homeConfigurations.deck` applies the

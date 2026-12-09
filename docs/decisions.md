@@ -139,6 +139,17 @@ The owner made these decisions. Each one has its reason. Progress on them is in 
   rebuilds.
 - **The lab boxes are general servers.** They run Nix builds, GitHub runners, remote agents in
   their own worktrees, VMs and self-hosted services. They are not minimal servers.
+- **`dev-vm` is a local `aarch64-linux` NixOS desktop VM in UTM, running Niri.** It uses UTM's
+  QEMU backend with Apple Hypervisor (`hvf`) and VirGL 3D (`virtio-gpu-gl-pci`) — Apple
+  Virtualization only exposes a 2D `virtio-gpu`, and Niri rejects software EGL renderers —
+  enables `boot.binfmt.emulatedSystems = [ "x86_64-linux" ]`, auto-logs `josh` into Niri via
+  `greetd`, and uses the personal git email (`josh@joshthomas.dev`). It runs the 1Password
+  desktop app + SSH agent for commit signing, opnix for Atuin, MonoLisa fonts and Nix flake
+  tokens, and Foot + Rex (CLI + local user server, since Rex has no native Linux GUI client
+  yet) alongside Zed and Chromium ([Set up dev-vm](new-dev-vm.md)).
+  Reason: gives a full hardware-accelerated Wayland scrollable-tiling Linux desktop in a
+  fullscreen macOS Space using an open-source hypervisor, while sharing `home/` with every
+  other machine.
 - **Later, microvms can take agent and development work off the lab boxes.** Then a lab box can
   get less of `home/`, and the VMs get all of it.
 - **Shared modules decide how; each host decides what.** A module in `modules/` gives every

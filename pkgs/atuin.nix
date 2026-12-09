@@ -14,6 +14,10 @@ let
       target = "aarch64-apple-darwin";
       hash = "sha256-yYi+HN4ZzXKVzmS8i5VdQvsYVeUifLZAyH/AnIQIw/w=";
     };
+    aarch64-linux = {
+      target = "aarch64-unknown-linux-musl"; # static, so NixOS needs no patching
+      hash = "sha256-+vka3HHmtmGyHtT0hrq716+dFzY9QnbaSgJR+DxySY0=";
+    };
     x86_64-linux = {
       target = "x86_64-unknown-linux-musl"; # static, so NixOS needs no patching
       hash = "sha256-0bQN1ufNPYI4Z//iKzmgJbxCD3h1kmrpypdBVTeNoU0=";
