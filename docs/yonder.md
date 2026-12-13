@@ -214,6 +214,10 @@ The pin moved to `v0.1.0-rc16` on 2026-12-12: an earlier look at a new orb and m
 finish saving memory. What it changes, and the order its deploy takes, are in its release
 notes: <https://github.com/joshuadavidthomas/yonder.dev/releases/tag/v0.1.0-rc16>.
 
+The pin moved to `v0.1.0-rc17` on 2026-12-13: a stable gateway after a wake and less waiting
+on new threads. What it changes, and the order its deploy takes, are in its release notes:
+<https://github.com/joshuadavidthomas/yonder.dev/releases/tag/v0.1.0-rc17>.
+
 From 2026-11-06 a box pulls machine images from public registries by digest (anonymous HTTPS)
 and caches them under `/var/lib/yonder/images/oci`. yonderd caps that cache at 10% of the state
 filesystem, and lab-2's and lab-3's are 234 GiB, so both set
