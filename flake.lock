@@ -387,16 +387,16 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797113314,
-        "narHash": "sha256-fb0j0g5yMiMPsDAUJJEVyiHkAAdfHSM5dkP+dLJhXWk=",
+        "lastModified": 1797131534,
+        "narHash": "sha256-I1G1dWnOs4XxUSyYuBHAdTBsrVn6PWI4V3Q54faXi5I=",
         "owner": "joshuadavidthomas",
         "repo": "yonder.dev",
-        "rev": "fde0d8202ea236152f10bac8640788f3b7f2097a",
+        "rev": "443f1475dd5466bc3d70d8f5bd4f3f81cb3d2733",
         "type": "github"
       },
       "original": {
         "owner": "joshuadavidthomas",
-        "ref": "v0.1.0-rc16",
+        "ref": "v0.1.0-rc17",
         "repo": "yonder.dev",
         "type": "github"
       }
