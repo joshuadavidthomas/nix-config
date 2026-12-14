@@ -88,6 +88,9 @@ uses, such as the username and the public keys, are in `vars.nix`. `server.nix` 
 Rex's login server, so Rex for Mac can open sessions on the boxes over Tailscale
 ([Rex on the lab boxes](docs/rex.md)).
 
+The lab configurations enable yonder's experimental sparse memory pauses
+([yonder on the lab boxes](docs/yonder.md)).
+
 `overlay.nix` selects the source of each package. Command-line tools come from
 `nixpkgs-unstable`. Runtimes and libraries come from the release. Packages that nixpkgs does not
 have are in `pkgs/`.

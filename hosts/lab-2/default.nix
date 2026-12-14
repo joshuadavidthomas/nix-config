@@ -27,5 +27,5 @@
   services.yonder.servedDir = "/var/lib/yonder-served";
   # The OCI image cache is capped at 10% of the state filesystem (yonderd's
   # --disk-reserve, default 10%); this box's is 234 GiB, so 20G fits in its 23 GiB reserve.
-  services.yonder.extraFlags = [ "--image-cache" "20G" ];
+  services.yonder.extraFlags = [ "--image-cache" "20G" "--experimental-sparse-pauses" ];
 }

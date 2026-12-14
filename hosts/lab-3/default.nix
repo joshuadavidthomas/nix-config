@@ -30,5 +30,5 @@
   # Warm slots (yonder wiki/designs/suspend-with-memory.md, step 2): an orb's memory, saved at
   # a pause and kept past its destroy for a resume here, takes at most 18 GiB of host disk,
   # evicted oldest first before anything is refused. lab-3 only, for step 2's kill tests.
-  services.yonder.extraFlags = [ "--image-cache" "20G" "--slot-cap" "18G" ];
+  services.yonder.extraFlags = [ "--image-cache" "20G" "--slot-cap" "18G" "--experimental-sparse-pauses" ];
 }
