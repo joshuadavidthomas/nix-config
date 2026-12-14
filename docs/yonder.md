@@ -8,6 +8,7 @@ root's alone, that directory was `/var/lib/yonder/bin`; nothing reads it now.
 
 All three lab configurations pass `--experimental-sparse-pauses` through
 `services.yonder.extraFlags`. The flag takes effect with each host's rc20 rebuild.
+It saves memory snapshots as sparse files, writing only pages Firecracker marks dirty.
 
 The `.internal` resolver is not in yonderd. It runs in its own units from the same module:
 systemd listens on `10.86.0.53:53`, UDP and TCP, in `yonder-resolver.socket`, and passes the

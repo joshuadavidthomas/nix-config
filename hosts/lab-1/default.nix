@@ -20,6 +20,7 @@
   services.yonder.enable = true;
   # the release flake.lock pins, named (overlay.nix)
   services.yonder.package = pkgs.yonder;
+  services.yonder.extraFlags = [ "--experimental-sparse-pauses" ];
   # lab-1 is where yonder is developed: its yonderd runs what yonder's tests/lab/deploy.sh
   # puts in /var/lib/yonder-bin, and the version pinned in flake.lock when nothing is there
   # (`deploy.sh revert`). So shipping yonder work in progress needs no change here; bump
