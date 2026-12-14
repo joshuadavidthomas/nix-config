@@ -6,6 +6,9 @@ the yonderd that yonder's `tests/lab/deploy.sh` put in `/var/lib/yonder-bin`, an
 pinned in `flake.lock` when nothing is there. Before yonder's module made its state directory
 root's alone, that directory was `/var/lib/yonder/bin`; nothing reads it now.
 
+All three lab configurations pass `--experimental-sparse-pauses` through
+`services.yonder.extraFlags`. The flag takes effect with each host's rc20 rebuild.
+
 The `.internal` resolver is not in yonderd. It runs in its own units from the same module:
 systemd listens on `10.86.0.53:53`, UDP and TCP, in `yonder-resolver.socket`, and passes the
 sockets to `yonder-resolver.service`, which runs as the system user `yonder-resolver`, with no
@@ -225,6 +228,10 @@ project starts. What it changes, and the order its deploy takes, are in its rele
 The pin moved to `v0.1.0-rc19` on 2026-12-13: keep the host responsive during memory saves and
 deliver fresh values sooner. What it changes, and the order its deploy takes, are in its
 release notes: <https://github.com/joshuadavidthomas/yonder.dev/releases/tag/v0.1.0-rc19>.
+
+The pin moved to `v0.1.0-rc20` on 2026-12-14: sparse and rebased diff memory pauses, faster
+wake detection, and claim diagnostics. What it changes, and the order its deploy takes, are in
+its release notes: <https://github.com/joshuadavidthomas/yonder.dev/releases/tag/v0.1.0-rc20>.
 
 From 2026-11-06 a box pulls machine images from public registries by digest (anonymous HTTPS)
 and caches them under `/var/lib/yonder/images/oci`. yonderd caps that cache at 10% of the state
