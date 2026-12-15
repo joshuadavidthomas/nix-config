@@ -85,7 +85,14 @@
   };
   home.file.".ssh/lab.pub".text = "${vars.keys.controller}\n";
 
-  programs.git.signing.signer = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
+  # Commits and GitHub need no 1Password prompt, so agents can work while you are away
+  # (docs/decisions.md): git signs with the key file that opnix wrote, and reaches GitHub over
+  # HTTPS with gh's token (home/git.nix), also where a remote or `gh repo clone` names SSH.
+  programs.git.signing.key = osConfig.services.onepassword-secrets.secretPaths.gitSigningKey;
+  programs.git.settings.url."https://github.com/".insteadOf = [
+    "git@github.com:"
+    "ssh://git@github.com/"
+  ];
 
   programs.ghostty = {
     enable = true;

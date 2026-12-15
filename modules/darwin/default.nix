@@ -288,6 +288,15 @@ in
         owner = vars.user;
         group = "staff";
       };
+
+      # Signs commits without a 1Password prompt; the Macs' own key, not the lab boxes'
+      # (docs/decisions.md). home.nix points git at it.
+      gitSigningKey = {
+        reference = "op://dotfiles/Mac signing key/private key?ssh-format=openssh";
+        path = "${config.users.users.${vars.user}.home}/Library/Application Support/opnix/gitSigningKey";
+        owner = vars.user;
+        group = "staff";
+      };
     }
     # The tokens of Tinycast's extensions (modules/darwin/tinycast.nix).
     // lib.mapAttrs

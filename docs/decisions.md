@@ -268,11 +268,18 @@ Design: [Homelab monitoring](research/homelab-monitoring.md).
 
 ## Git signing
 
-- **All commits are signed.** The Mac and WSL sign with the 1Password key, through 1Password's
-  signer.
+- **All commits are signed.** WSL and `dev-vm` sign with the 1Password key, through
+  1Password's signer.
 - **The lab boxes share one signing key.** The key is kept in 1Password and registered on
   GitHub as a signing key. Agents commit as the owner; they do not have a separate identity.
   Reason: the owner's own key stays in 1Password, and there is one key to manage.
+- **The Macs have their own signing key, which opnix writes to a file.** It is the item
+  "Mac signing key" in `dotfiles`, not the lab key, and is registered on GitHub as a signing
+  key.
+  Reason: 1Password's signer asked for approval, which stopped work when the owner was away.
+  The lab key is for the lab.
+- **The Macs reach GitHub over HTTPS, with gh's token.** Git rewrites GitHub's SSH URLs.
+  Reason: a push over SSH also waits for 1Password. SSH to other hosts still uses its agent.
 
 ## Updates
 

@@ -12,8 +12,9 @@ and a 1Password service account. The reasons are in [Decisions](decisions.md#sec
 | The token on a machine | `/etc/opnix-token` |
 | Secrets on a NixOS machine | `/var/lib/opnix/secrets/<name>` |
 | Secrets on a Mac | `~/Library/Application Support/opnix/<name>`. The MonoLisa fonts are in `~/Library/Fonts`. |
-| SSH keys and the git signing key of the Mac, WSL and `dev-vm` | 1Password. These machines use them through the 1Password SSH agent. |
-| The git signing key of the lab boxes | 1Password, the item "Lab signing key" in `dotfiles` |
+| SSH keys of the Mac, WSL and `dev-vm`, and the git signing key of WSL and `dev-vm` | 1Password. These machines use them through the 1Password SSH agent. |
+| The git signing key of the Macs | 1Password, the item "Mac signing key" in `dotfiles` |
+| The git signing key of the lab boxes and the Deck | 1Password, the item "Lab signing key" in `dotfiles` |
 | The Tailscale OAuth client of the lab boxes | 1Password, the item "Homelab Tailscale OAuth" in `dotfiles` |
 | The GitHub token of the lab boxes, to fetch yonder | 1Password, the field `password` of the item "Lab GitHub token" in `dotfiles`. Each box writes it into `/var/lib/nix-credentials/access-tokens.conf`, which `wheel` can read: `/etc/nix/nix.conf` includes it, and Nix ignores all of `nix.conf` for a user who cannot look inside `/var/lib/nix-credentials`. |
 | Rex's package token | 1Password, the field `password` of the item "Rex packages" in `dotfiles`. The Mac writes it into `~/.config/nix/netrc`, a lab box into `/var/lib/nix-credentials/netrc`. Orbs get it from the Amp project secret `REX_PACKAGE_TOKEN`. See [Rex](rex.md#the-package-login). |
@@ -25,7 +26,7 @@ The service account can read `dotfiles` and nothing else. It cannot write.
 ## How the secrets get to a machine
 
 `modules/secrets.nix` declares the secrets that every machine gets. `modules/darwin/default.nix`
-adds the fonts, Rex's package login and the tokens of Tinycast's extensions. `hosts/dev-vm/default.nix`
+adds the fonts, the signing key, Rex's package login and the tokens of Tinycast's extensions. `hosts/dev-vm/default.nix`
 adds the MonoLisa fonts, GitHub token and Rex's token for the local UTM VM. `modules/nixos/server.nix` adds the signing key, the Tailscale client, the GitHub token and Rex's token of the lab boxes.
 
 opnix runs as a system service: systemd on NixOS, launchd on a Mac. It fetches every secret
@@ -144,6 +145,7 @@ op service-account ratelimit
 | `atuin: opnix hasn't fetched the account from 1Password yet` | opnix had no token, or has not finished | Apply again |
 | `Token file /etc/opnix-token does not exist` in the opnix log | No token | Apply again. See [Put the token on a machine](#put-the-token-on-a-machine). |
 | Commits on a lab box fail with a signing error | opnix has not written the signing key | Run `ssh <box> sudo systemctl restart opnix-secrets` |
+| Commits on a Mac fail with a signing error | opnix has not written the signing key | Run `sudo launchctl kickstart -k system/org.nixos.opnix-secrets` |
 | `dial tcp: lookup …1password.com` in the opnix log, at boot | DNS was not up yet | None: it retries in 10 seconds |
 | A secret is old | opnix fetches only when its list changes or the machine starts | See [Change a secret](#change-a-secret) |
 

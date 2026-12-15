@@ -287,9 +287,9 @@ main() {
     "$tailscale" up --hostname="${tailnetName:-$name}" --accept-routes --accept-dns
   fi
 
-  # 13. 1Password's SSH agent: SSH and commit signing use it. Then commit and push what steps 5
-  # and 6 wrote. The commit is signed with the 1Password key (home/git.nix); the push goes over
-  # HTTPS with gh's token.
+  # 13. 1Password's SSH agent: SSH to the lab boxes uses it. Then commit and push what steps 5
+  # and 6 wrote. The commit is signed with the key that opnix wrote (modules/darwin/home.nix);
+  # the push goes over HTTPS with gh's token.
   if ! SSH_AUTH_SOCK="$agent" ssh-add -l >/dev/null 2>&1; then
     say "Turn on 1Password's Settings > Developer > Use the SSH agent"
     printf 'Waiting for the SSH agent'

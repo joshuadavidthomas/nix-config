@@ -1,5 +1,6 @@
-# Identity is shared. The Mac and WSL sign commits with the 1Password key through
-# 1Password's signer. The lab boxes sign with their shared key (modules/nixos/server.nix).
+# Identity is shared. WSL and dev-vm sign commits with the 1Password key through 1Password's
+# signer. The Macs sign with their own key, and the lab boxes and the Deck with the lab key;
+# opnix writes each to a file (modules/darwin/home.nix, modules/nixos/server.nix, hosts/deck).
 # The work laptop sets its own email.
 { lib, vars, ... }: {
   programs.git = {
