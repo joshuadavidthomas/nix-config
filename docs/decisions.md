@@ -278,6 +278,8 @@ Design: [Homelab monitoring](research/homelab-monitoring.md).
   key.
   Reason: 1Password's signer asked for approval, which stopped work when the owner was away.
   The lab key is for the lab.
+- **jj signs with the Macs' key too, on the Macs only.** Reason: on WSL and `dev-vm`,
+  each jj snapshot would ask 1Password.
 - **The Macs reach GitHub over HTTPS, with gh's token.** Git rewrites GitHub's SSH URLs.
   Reason: a push over SSH also waits for 1Password. SSH to other hosts still uses its agent.
 

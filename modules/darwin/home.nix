@@ -93,6 +93,13 @@
     "git@github.com:"
     "ssh://git@github.com/"
   ];
+  # jj signs your own commits with the same key. It signs at each snapshot, so most jj commands
+  # fail if the key file is missing (docs/secrets.md).
+  programs.jujutsu.settings.signing = {
+    behavior = "own";
+    backend = "ssh";
+    key = config.programs.git.signing.key;
+  };
 
   programs.ghostty = {
     enable = true;

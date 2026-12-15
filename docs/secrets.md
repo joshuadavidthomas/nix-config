@@ -145,7 +145,7 @@ op service-account ratelimit
 | `atuin: opnix hasn't fetched the account from 1Password yet` | opnix had no token, or has not finished | Apply again |
 | `Token file /etc/opnix-token does not exist` in the opnix log | No token | Apply again. See [Put the token on a machine](#put-the-token-on-a-machine). |
 | Commits on a lab box fail with a signing error | opnix has not written the signing key | Run `ssh <box> sudo systemctl restart opnix-secrets` |
-| Commits on a Mac fail with a signing error | opnix has not written the signing key | Run `sudo launchctl kickstart -k system/org.nixos.opnix-secrets` |
+| Commits, or most `jj` commands, on a Mac fail with a signing error | opnix has not written the signing key | Run `sudo launchctl kickstart -k system/org.nixos.opnix-secrets` |
 | `dial tcp: lookup …1password.com` in the opnix log, at boot | DNS was not up yet | None: it retries in 10 seconds |
 | A secret is old | opnix fetches only when its list changes or the machine starts | See [Change a secret](#change-a-secret) |
 
