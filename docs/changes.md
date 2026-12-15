@@ -32,7 +32,7 @@
 | A setting on all lab boxes | `modules/nixos/server.nix` |
 | A setting on one lab box | `hosts/lab-N/default.nix` |
 | A value that more than one machine uses: username, email, a public key | `vars.nix` |
-| The source of a package (release or unstable) | `overlay.nix` |
+| The source of a package (release or unstable), or a package workaround | `overlay.nix` ([Overlay workarounds](#overlay-workarounds)) |
 | A package that nixpkgs does not have | `pkgs/`. See [Add a package that nixpkgs does not have](#add-a-package-that-nixpkgs-does-not-have). |
 | A secret | 1Password, then `modules/secrets.nix`. See [Add a secret](secrets.md#add-a-secret). |
 
@@ -138,6 +138,28 @@ take 20 minutes or more.
    ```
 
 4. Copy the correct hash from the error into the file.
+
+## Overlay workarounds
+
+Temporary overrides for upstream `nixpkgs` breakages live in `overlay.nix`, scoped as narrowly
+as possible so other platforms keep `cache.nixos.org` hits.
+
+### flyctl on Darwin
+
+- **What failed:** `flyctl` 0.5.28 from `nixpkgs-unstable` failed `checkPhase` on macOS
+  (`aarch64-darwin`) in `github.com/superfly/flyctl/internal/cli`:
+  `TestVersionWithoutHostname` (`internal/cli/hostname_darwin_test.go`) exited with status 71
+  (`sandbox-exec: sandbox_apply: Operation not permitted`).
+- **Why:** That macOS-only test invokes `sandbox-exec`, which is not permitted inside Nix's
+  macOS build sandbox (both on Hydra, preventing a binary cache hit, and on local builds).
+- **Workaround:** On Darwin only, `overlay.nix` overrides `unstable.flyctl`'s `checkFlags` to
+  append `TestVersionWithoutHostname` to its `-skip=` pattern (Go's `-skip` flag takes a single
+  regex, so a second `-skip=` would drop nixpkgs's existing `TestSetupGitHubActionsToken`
+  skip). Linux machines keep plain `unstable.flyctl` from the binary cache.
+- **When to remove:** Drop the override and move `flyctl` back into `inherit (unstable)` once
+  `nixpkgs-unstable` skips `TestVersionWithoutHostname` or disables `doCheck` on Darwin. The
+  condition in `overlay.nix` stops applying the override automatically as soon as upstream does
+  either, restoring Darwin binary cache hits immediately on the next `flake.lock` update.
 
 ## Update everything
 

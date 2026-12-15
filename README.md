@@ -93,7 +93,9 @@ The lab configurations enable yonder's experimental sparse memory pauses
 
 `overlay.nix` selects the source of each package. Command-line tools come from
 `nixpkgs-unstable`. Runtimes and libraries come from the release. Packages that nixpkgs does not
-have are in `pkgs/`.
+have are in `pkgs/`, and temporary upstream build workarounds (such as skipping a
+sandbox-incompatible Darwin test in `flyctl`) are documented in
+[Overlay workarounds](docs/changes.md#overlay-workarounds).
 
 The Mac declares some current CLI tools in Homebrew, including `sentry-cli` for app dSYM
 uploads. Declaring its tap and formula keeps rebuild cleanup from removing it. Homebrew's
