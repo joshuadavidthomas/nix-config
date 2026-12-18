@@ -97,7 +97,7 @@ have are in `pkgs/`, and temporary upstream build workarounds (such as skipping 
 sandbox-incompatible Darwin test in `flyctl`) are documented in
 [Overlay workarounds](docs/changes.md#overlay-workarounds).
 
-The Mac declares some current CLI tools in Homebrew, including `sentry-cli` for app dSYM
+The Mac declares some current CLI tools in Homebrew, including Sentry's `sentry` CLI for app dSYM
 uploads. Declaring its tap and formula keeps rebuild cleanup from removing it. Homebrew's
 `bin` directory is on the login-shell PATH, including SSH builds.
 

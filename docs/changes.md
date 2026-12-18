@@ -23,7 +23,7 @@
 | A macOS keyboard shortcut that is off, such as Spotlight's Command-Space | `modules/darwin/shortcuts.nix` |
 | A Mac app without a Homebrew cask that updates itself from a feed, such as Amp | `modules/darwin/feed-apps.nix` |
 | A Mac app | `homebrew.casks` in `modules/darwin/default.nix` |
-| A Homebrew formula that nixpkgs lacks or trails, such as sentry-cli | `homebrew.brews` and `taps` in `modules/darwin/default.nix` |
+| A Homebrew formula that nixpkgs lacks or trails, such as Sentry's CLI | `homebrew.brews` and `taps` in `modules/darwin/default.nix` |
 | A free font on the Macs, such as Allo. A licensed font, such as MonoLisa, is a secret | `fonts.packages` in `modules/darwin/default.nix` |
 | A macOS setting, or a key mapping | `system.defaults` or `system.keyboard` in `modules/darwin/default.nix` |
 | A work setting | `hosts/work-wsl/home.nix`. A system setting goes in `hosts/work-wsl/default.nix`. |
@@ -79,12 +79,15 @@ example: `darwinConfigurations.mac-mini.config.home-manager.users.josh.programs.
 ### Sentry CLI on the Mac
 
 `modules/darwin/default.nix` declares the trusted `getsentry/tools` tap and
-`getsentry/tools/sentry-cli` formula. Both pinned nixpkgs inputs have 2.58.2; Homebrew supplies
-the 3.x CLI used for app dSYM uploads. Rebuild cleanup removes undeclared Brew packages, so
-keep the formula declared rather than installing it by hand.
+`getsentry/tools/sentry` formula: Sentry CLI v4, whose command is `sentry`. Both pinned nixpkgs
+inputs have 2.58.2. Upstream renamed the formula from `sentry-cli`; Homebrew refuses the old
+name. Use `sentry` in scripts, not `sentry-cli`: v3's `upload-dsym` is now
+`sentry debug-files upload`, and some v3 flags are gone (see Sentry's
+[migration guide](https://cli.sentry.dev/migrating-from-v3/)). Rebuild cleanup removes
+undeclared Brew packages, so keep the formula declared rather than installing it by hand.
 
-After applying with `rebuild`, check from a new SSH login shell that `command -v sentry-cli`
-prints `/opt/homebrew/bin/sentry-cli` and `sentry-cli --version` succeeds. The existing
+After applying with `rebuild`, check from a new SSH login shell that `command -v sentry`
+prints `/opt/homebrew/bin/sentry` and `sentry --version` succeeds. The existing
 Homebrew PATH configuration covers login shells; no project-specific PATH change is needed.
 This declaration does not configure Sentry authentication or upload symbols. Keep credentials
 in the existing owner-only environment file, outside this repo.

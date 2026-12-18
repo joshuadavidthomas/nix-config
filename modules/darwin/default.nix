@@ -105,7 +105,7 @@ in
     # not in nixpkgs, or released too often to pin (like cf)
     brews = [
       "antoniorodr/memo/memo" # Apple Notes
-      "getsentry/tools/sentry-cli" # app dSYM uploads; nixpkgs still has 2.x, upstream is 3.x
+      "getsentry/tools/sentry" # Sentry CLI v4 (`sentry`), for app dSYM uploads; nixpkgs still has 2.x
       "mole" # Mac cleanup and disk analysis; nixpkgs' mole is a different tool
       "steipete/tap/gifgrep"
       "steipete/tap/remindctl" # Apple Reminders
