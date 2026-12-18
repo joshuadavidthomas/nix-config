@@ -312,6 +312,13 @@ hook event, Nix replaces only the entries it wrote on the previous switch, which
 non-hook key from Nix does not remove it from the file. Invalid JSON stops the switch rather
 than overwriting the file.
 
+A machine with a second Claude Code account lists its config dir in
+`agents.claude.extraConfigDirs` (the work MacBook: `.claude_personal`, in
+`hosts/work-macbook/default.nix`). Each switch gives that dir the same `CLAUDE.md` and merges
+the same settings into its `settings.json`. It also links each skill in `~/.claude/skills` that
+the dir lacks, and removes links whose skill is gone. Hooks that Rex or other tools add to
+`~/.claude/settings.json` are not copied.
+
 ## Option search
 
 - [NixOS](https://search.nixos.org/options)

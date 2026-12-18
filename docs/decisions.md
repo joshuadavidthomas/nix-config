@@ -114,6 +114,13 @@ The owner made these decisions. Each one has its reason. Progress on them is in 
   same shells, tools, languages and coding agents. Only what a platform cannot have is
   different: Mac apps, WSL interop, server services. These go in `hosts/<name>/`.
   Reason: the same environment on every machine is the purpose of this repo.
+- **The work MacBook has a second Claude Code account, kept in step with the first.** Its
+  config dir is `~/.claude_personal` (`CLAUDE_CONFIG_DIR`). `hosts/work-macbook` lists it in
+  `agents.claude.extraConfigDirs`, so it gets the same `CLAUDE.md`, the same Nix settings and
+  links to the skills in `~/.claude/skills`
+  ([Agent settings that stay writable](changes.md#agent-settings-that-stay-writable)).
+  Reason: the work MacBook is the one machine with separate work and personal Claude accounts;
+  both should behave the same.
 - **The Mac keeps its sudo password.** Agents edit and build the Mac configuration; the owner
   runs `rebuild`. WSL and the lab boxes have passwordless sudo.
   Reason: the Mac mini has no Touch ID, and passwordless sudo would let any agent on the Mac be
