@@ -11,9 +11,8 @@ https://macmini.tail014d2.ts.net:6901
 
 ## How it is wired
 
-- **Package (`pkgs/voxl.nix`):** built from source pinned to a `main` commit past `v0.4.0` so it
-  includes PR #122 (waking a sleeping display instead of crash-looping under launchd), linked
-  against voxl's patched `x264` (~40% faster encoding on unchanged regions).
+- **Package (`pkgs/voxl.nix`):** built from source at `v0.4.1` (upstream releases only a source
+  crate), linked against voxl's patched `x264` (~40% faster encoding on unchanged regions).
 - **Virtual 60 Hz HiDPI display (`hosts/mac-mini/voxl-display.m`, `org.nixos.voxl-display`):**
   a small Objective-C LaunchAgent using macOS's `CGVirtualDisplay` API. It registers a virtual
   **Voxl Display** (fixed vendor/product/serial so macOS remembers Main Display placement) with

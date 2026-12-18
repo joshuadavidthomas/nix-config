@@ -1,7 +1,6 @@
 # voxl (github.com/tembo/voxl): low-latency H.264-over-WebSocket desktop streaming server.
-# Pinned to a main commit past v0.4.0 for PR #122 (wakes a sleeping macOS display instead of
-# crash-looping under launchd). Builds against voxl's patched x264, which skips unchanged
-# macroblocks for ~40% faster encoding.
+# Upstream releases only a source crate, so this builds from source against voxl's patched x264,
+# which skips unchanged macroblocks for ~40% faster encoding.
 {
   lib,
   stdenv,
@@ -16,11 +15,13 @@
   esbuild,
 }:
 let
+  version = "0.4.1";
+
   src = fetchFromGitHub {
     owner = "tembo";
     repo = "voxl";
-    rev = "4f307cba485c31fdfde00a16a89678986bc5ed4d";
-    hash = "sha256-Xcr+UsP8yGsyfBTvUivIIay4BPgc2bDGsXc5dc9DNkU=";
+    tag = "v${version}";
+    hash = "sha256-G7NILkykICErYdG9/Wd1Pog3USSKZZMp2TQlcsjKmG4=";
   };
 
   patchedX264 = x264.overrideAttrs (old: {
@@ -38,11 +39,11 @@ let
 in
 rustPlatform.buildRustPackage {
   pname = "voxl";
-  version = "0.4.0-unstable-2026-11-27";
+  inherit version;
 
   inherit src;
 
-  cargoHash = "sha256-gOTBObsLKZrxQD//BqzvfkaiGwnhIZdl/7xCq20mG6M=";
+  cargoHash = "sha256-Pwo9zmv36MxBxBjWmzoHKq5+ArRCE3gCyI006EYhENY=";
 
   nativeBuildInputs = [
     pkg-config
