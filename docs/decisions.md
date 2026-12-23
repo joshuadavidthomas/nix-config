@@ -157,6 +157,17 @@ The owner made these decisions. Each one has its reason. Progress on them is in 
   Reason: gives a full hardware-accelerated Wayland scrollable-tiling Linux desktop in a
   fullscreen macOS Space using an open-source hypervisor, while sharing `home/` with every
   other machine.
+- **The work MacBook serves its local models from one oMLX server, at
+  `https://omlx.localhost`** ([Local models](omlx.md)). oMLX comes from its Homebrew formula with
+  the custom kernels and runs as a nix-darwin user agent with settings from Nix; it hands Qwen4
+  to Splash. LM Studio only downloads the models. Only the work MacBook has it.
+  Reason: one endpoint and one memory manager for every local model. LM Studio's oMLX runtime
+  drops oMLX's DFlash settings, which halves Glimmer's speed; oMLX on its own serves Glimmer
+  with DFlash and Qwen4 through Splash at LM Studio's speed. The formula, not oMLX's menu bar
+  app, because the app keeps its settings itself, outside the repo. The models are on this Mac.
+- **Caddy runs from nixpkgs as a user agent on the work MacBook, with its sites in Nix
+  (`caddy.sites`).** It replaced a Caddy that Homebrew's own service ran.
+  Reason: Nix owns the CLI tools, and Homebrew's cleanup would have removed an undeclared Caddy.
 - **The work MacBook runs one `swamp serve host` for the swamp repos it serves**
   ([swamp](swamp.md)), a nix-darwin user agent on tailnet port 8443, each repo a workspace at
   `/w/<name>`, for now; it moves to the Mac mini later. Tailscale Serve is its proxy, and
