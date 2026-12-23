@@ -16,6 +16,7 @@ let
   appendedPath = [
     "$HOME/.local/bin" # other apps' installers (hermes, sprite, swamp, openclaw)
     "$HOME/.cargo/bin" # `cargo install` output
+    "$HOME/.blood/bin" # Blood toolchain; its own installer, updated with `blood update`
   ];
 in
 {
