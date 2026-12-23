@@ -157,6 +157,16 @@ The owner made these decisions. Each one has its reason. Progress on them is in 
   Reason: gives a full hardware-accelerated Wayland scrollable-tiling Linux desktop in a
   fullscreen macOS Space using an open-source hypervisor, while sharing `home/` with every
   other machine.
+- **The work MacBook runs one `swamp serve host` for the swamp repos it serves**
+  ([swamp](swamp.md)), a nix-darwin user agent on tailnet port 8443, each repo a workspace at
+  `/w/<name>`, for now; it moves to the Mac mini later. Tailscale Serve is its proxy, and
+  swamp-club OAuth the sign-in. swamp itself stays its own self-updating build in `~/.local/bin`.
+  Each workspace is its own clone in `~/.swamp/workspaces/`, never a checkout anyone works in.
+  Reason: a serve that owns the gabenbot datastore, so other machines (the Grok bot) write
+  through it instead of holding R2 keys, and one address for every repo with no port or Nix
+  change per repo. It ran as a plain `swamp serve` per repo while apps loaded blank behind the
+  host's `/w/<name>` paths (swamp-club#6149, fixed). 443 is Caddy's. A serve sharing a checkout
+  with a signed-in member had its sign-ins overwritten.
 - **Later, microvms can take agent and development work off the lab boxes.** Then a lab box can
   get less of `home/`, and the VMs get all of it.
 - **Shared modules decide how; each host decides what.** A module in `modules/` gives every

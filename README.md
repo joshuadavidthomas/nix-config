@@ -49,6 +49,7 @@ Docs:
 - [Set up the Steam Deck](docs/new-deck.md)
 - [Sunshine on the Deck](docs/sunshine.md)
 - [voxl on the Mac mini](docs/voxl.md)
+- [swamp on the work MacBook](docs/swamp.md)
 - [yonder on the lab boxes](docs/yonder.md)
 - [Rex on the lab boxes](docs/rex.md)
 - [Make a change](docs/changes.md)
@@ -73,7 +74,7 @@ same `home/` to its `deck` user as a standalone home-manager (`lib/mkhome.nix`,
 [Set up the Steam Deck](docs/new-deck.md)). `hosts/<name>/` adds what only that machine or
 machine can have, such as the Mac mini's micro-hunter services, headless [voxl](docs/voxl.md)
 remote desktop (with display sleep disabled and `blackhole-2ch`), and external NVMe `OLLAMA_MODELS`
-path, WSL interop, or the Deck's
+path, the work MacBook's [swamp host](docs/swamp.md) on the tailnet, WSL interop, or the Deck's
 `steamos-etc` services and declarative Steam web-app shortcuts. The Macs share
 `modules/darwin`, which has the Mac apps from Homebrew, Mole's `mo` CLI, the Hex app, `xcodes`
 (installing Xcode on the first bootstrap or `rebuild` if missing and keeping
